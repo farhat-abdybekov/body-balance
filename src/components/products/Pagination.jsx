@@ -1,0 +1,14 @@
+import React from "react";
+import Pagination from '@mui/material/Pagination'
+import Stack from '@mui/material/Stack'
+import { useDispatch, useSelector } from "react-redux";
+import {getProducts} from '../../store/products/productsAction'
+import {changePage} from '../../store/products/productsSlice'
+import s from '../../style/pagination.module.css'
+
+
+export default function PaginationControlled() {
+    const {currentPage, totalPages} = useSelector(state => state.products)
+    const dispatch = useDispatch();
+    const handle
+}
