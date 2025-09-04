@@ -10,5 +10,13 @@ import s from '../../style/pagination.module.css'
 export default function PaginationControlled() {
     const {currentPage, totalPages} = useSelector(state => state.products)
     const dispatch = useDispatch();
-    const handle
+    const handleChange = (event, value) => {
+        dispatch(changePage({page: value}))
+        dispatch(getProducts())
+    };
+    return (
+        <Stack spacing={2}>
+            <Pagination className={s.pagination} count={totalPages} page={currentPage} onChange={handleChange}/>
+        </Stack>
+    )
 }
